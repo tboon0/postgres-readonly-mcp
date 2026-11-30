@@ -117,7 +117,18 @@ Metadata results are also bounded; narrow the schema or use a filtered query whe
 
 ## Security boundaries
 
-**Use a dedicated least-privileged database role. The SQL parser is not the primary security boundary.** An administrator can adapt the following for a specific database/schema (run manually, not through this MCP):
+**Use a dedicated least-privileged database role. The SQL parser is not the primary security boundary.**
+
+From a source checkout, an administrator can create one with `scripts/create-reader-role.sh` (run it yourself, not through this MCP). It needs psql 15+ and Node.js. It generates a random password, hashes it locally so only the SCRAM-SHA-256 hash reaches the server, applies the grants below in one transaction, checks that the new login works and is read-only, and writes the password to a new mode-600 file:
+
+```sh
+PGPASSWORD=... scripts/create-reader-role.sh --password-file ~/.postgres-readonly/app.pw \
+  --schema reporting 'host=127.0.0.1 port=15432 dbname=app user=app_admin' mcp_reader
+```
+
+Then set the profile's `user` to the reader and give it the password from that file (through `password_env` or `password`). `--future-tables` also grants SELECT on tables the owner creates later; `--reset` gives an existing role a new password and reapplies the grants. Run `--help` for all options.
+
+To do it by hand, adapt the following for a specific database/schema:
 
 ```sql
 CREATE ROLE mcp_reader LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE
