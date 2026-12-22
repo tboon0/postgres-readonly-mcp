@@ -1,6 +1,6 @@
 {
   "name": "@tboon0/postgres-readonly-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Profile-based read-only PostgreSQL MCP server",
   "license": "MIT",
   "repository": {
@@ -36,6 +36,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
+    "cross-spawn": "^7.1.2",
     "pg": "^8.0.0",
     "pg-query-stream": "^4.0.0",
     "pgsql-parser": "^18.2.12",

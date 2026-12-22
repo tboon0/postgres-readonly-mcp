@@ -5,7 +5,7 @@ import type { Profiles } from './config.js';
 import { SafeError } from './errors.js';
 
 export function createServer(profiles: Profiles) {
-  const server = new McpServer({ name: 'postgres-readonly-mcp', version: '0.1.0' });
+  const server = new McpServer({ name: 'postgres-readonly-mcp', version: '0.1.1' });
   const db = new Database(profiles);
   const profile = z.string().describe('Configured profile name');
   const annotations = { readOnlyHint: true, destructiveHint: false, openWorldHint: true };
